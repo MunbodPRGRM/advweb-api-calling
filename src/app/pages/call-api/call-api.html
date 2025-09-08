@@ -1,0 +1,34 @@
+<div class="container">
+  <h1>จัดการข้อมูลการเดินทาง</h1>
+  
+  <div class="form-row">
+    <button mat-flat-button (click)="callApi()">โหลดข้อมูล</button>
+  </div>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <input matInput #keyword type="text" id="keyword" placeholder="ใส่คำค้นหา">
+    </mat-form-field>
+    <button mat-flat-button (click)="findOne(keyword)">ค้นหา</button>
+  </div>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <input matInput #name type="text" id="name" placeholder="ใส่ชื่อการเดินทาง">
+    </mat-form-field>
+    <button mat-flat-button (click)="findName(name)">ค้นหาชื่อ</button>
+  </div>
+
+  <div class="results">
+    <h1>รายการการเดินทาง</h1>
+    <div id="trip-list">
+      <div class="trip-item" *ngFor="let trip of trips">
+        <h2>{{trip.name}}</h2>
+        <div class="trip-actions">
+          <button mat-stroked-button color="primary" [routerLink]="['/edit', trip.idx]">แก้ไข</button>
+          <button mat-stroked-button color="warn" (click)="deleteTrip(trip.idx)">ลบ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
